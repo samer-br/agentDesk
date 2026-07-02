@@ -1,5 +1,7 @@
 # AgentDesk
 
+[![CI](https://github.com/samer-br/agentDesk/actions/workflows/ci.yml/badge.svg)](https://github.com/samer-br/agentDesk/actions/workflows/ci.yml)
+
 A multi-agent pipeline that researches a topic and writes a fact-checked report.
 A planner breaks the topic into sub-questions, a researcher pulls evidence from a
 document corpus through a tool, a writer drafts the report, and a fact-checker
@@ -26,28 +28,16 @@ hard-coded here.
 
 ## How it works
 
-```
-topic
-  |
-  v
-[planner] ----> sub-questions
-  |
-  v
-[researcher] --> BM25 search over the corpus (a tool) --> evidence per question
-  |
-  v
-[summarizer] --> grounded notes with [doc] citations
-  |
-  v
-[writer] ------> draft report
-  |
-  v
-[fact-checker] -> extract claims, check each against the evidence
-  |
-  |  any unsupported claims and revisions left?
-  |------ yes ---> [writer.revise] --> back to fact-checker
-  |
-  |------ no ----> final report + fact-check summary
+```mermaid
+flowchart TD
+    T["topic"] --> P["planner"]
+    P -->|"sub-questions"| R["researcher"]
+    R -->|"BM25 search over the corpus (a tool)"| E["evidence per question"]
+    E --> S["summarizer"]
+    S -->|"grounded notes with [doc] citations"| W["writer"]
+    W --> F{"fact-checker<br/>every claim vs evidence"}
+    F -->|"unsupported claims remain, revisions left"| W
+    F -->|"all supported"| O["final report + fact-check summary"]
 ```
 
 The loop is written as an explicit state machine in `orchestrator.py`, so the
