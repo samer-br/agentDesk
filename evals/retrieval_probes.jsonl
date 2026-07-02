@@ -1,0 +1,13 @@
+{"query": "round-trip efficiency of lithium-ion grid batteries", "expected_doc": "technology-overview.md"}
+{"query": "how many cycles does an LFP grid battery last", "expected_doc": "technology-overview.md"}
+{"query": "vanadium flow battery long duration storage efficiency", "expected_doc": "technology-overview.md"}
+{"query": "typical discharge duration of deployed grid batteries", "expected_doc": "technology-overview.md"}
+{"query": "share of installed cost that comes from battery cells", "expected_doc": "cost-trends.md"}
+{"query": "how have four-hour storage system costs changed over five years", "expected_doc": "cost-trends.md"}
+{"query": "why does utilisation matter for levelised cost of storage", "expected_doc": "cost-trends.md"}
+{"query": "co-locating batteries with solar to avoid curtailment", "expected_doc": "deployment.md"}
+{"query": "frequency response speed compared to a gas plant", "expected_doc": "deployment.md"}
+{"query": "interconnection queue wait time bottleneck", "expected_doc": "deployment.md"}
+{"query": "investment tax credit incentives for storage projects", "expected_doc": "policy.md"}
+{"query": "market rules letting storage bid into capacity and ancillary services", "expected_doc": "policy.md"}
+{"query": "thermal runaway testing and separation distance safety rules", "expected_doc": "policy.md"}
